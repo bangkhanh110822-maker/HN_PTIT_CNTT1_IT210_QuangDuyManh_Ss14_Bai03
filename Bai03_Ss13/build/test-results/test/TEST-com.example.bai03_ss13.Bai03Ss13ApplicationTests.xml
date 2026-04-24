@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.bai03_ss13.Bai03Ss13ApplicationTests" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-04-24T01:47:57.436Z" hostname="MSI" time="4.809">
+  <properties/>
+  <testcase name="contextLoads()" classname="com.example.bai03_ss13.Bai03Ss13ApplicationTests" time="0.284"/>
+  <system-out><![CDATA[08:47:57.611 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.bai03_ss13.Bai03Ss13ApplicationTests]: Bai03Ss13ApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+08:47:57.706 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.bai03_ss13.Bai03Ss13Application for test class com.example.bai03_ss13.Bai03Ss13ApplicationTests
+08:47:57.777 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.bai03_ss13.Bai03Ss13ApplicationTests]: Bai03Ss13ApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+08:47:57.778 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.bai03_ss13.Bai03Ss13Application for test class com.example.bai03_ss13.Bai03Ss13ApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.5)
+
+2026-04-24T08:47:58.114+07:00  INFO 15140 --- [Bai03_Ss14] [    Test worker] c.e.b.Bai03Ss13ApplicationTests          : Starting Bai03Ss13ApplicationTests using Java 17.0.18 with PID 15140 (started by ADMIN in D:\Java_IT210_\Ss13\Bai03_Ss13)
+2026-04-24T08:47:58.117+07:00  INFO 15140 --- [Bai03_Ss14] [    Test worker] c.e.b.Bai03Ss13ApplicationTests          : No active profile set, falling back to 1 default profile: "default"
+2026-04-24T08:47:59.035+07:00  INFO 15140 --- [Bai03_Ss14] [    Test worker] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.2.Final
+2026-04-24T08:47:59.115+07:00  INFO 15140 --- [Bai03_Ss14] [    Test worker] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-04-24T08:47:59.241+07:00  INFO 15140 --- [Bai03_Ss14] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-04-24T08:47:59.709+07:00  INFO 15140 --- [Bai03_Ss14] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@135064ea
+2026-04-24T08:47:59.710+07:00  INFO 15140 --- [Bai03_Ss14] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-04-24T08:47:59.773+07:00  WARN 15140 --- [Bai03_Ss14] [    Test worker] org.hibernate.orm.deprecation            : HHH90000025: MySQL8Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-04-24T08:47:59.774+07:00  WARN 15140 --- [Bai03_Ss14] [    Test worker] org.hibernate.orm.deprecation            : HHH90000026: MySQL8Dialect has been deprecated; use org.hibernate.dialect.MySQLDialect instead
+2026-04-24T08:48:00.765+07:00  INFO 15140 --- [Bai03_Ss14] [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: 
+    create table flash_sale_order (
+        id bigint not null auto_increment,
+        buyer_name varchar(100) not null,
+        created_at datetime(6) not null,
+        quantity integer not null,
+        product_id bigint not null,
+        primary key (id)
+    ) engine=InnoDB
+Hibernate: 
+    create table flash_sale_product (
+        id bigint not null auto_increment,
+        flash_sale_active bit not null,
+        name varchar(150) not null,
+        stock integer not null,
+        version bigint not null,
+        primary key (id)
+    ) engine=InnoDB
+Hibernate: 
+    create table prescription (
+        id bigint not null auto_increment,
+        patient_name varchar(150) not null,
+        prescribed_at datetime(6) not null,
+        primary key (id)
+    ) engine=InnoDB
+Hibernate: 
+    create table prescription_detail (
+        id bigint not null auto_increment,
+        dosage varchar(100) not null,
+        medicine_name varchar(150) not null,
+        quantity integer not null,
+        prescription_id bigint not null,
+        primary key (id)
+    ) engine=InnoDB
+Hibernate: 
+    alter table flash_sale_order 
+       add constraint FKq5hakdwdot54q6dfypxe1w7nd 
+       foreign key (product_id) 
+       references flash_sale_product (id)
+Hibernate: 
+    alter table prescription_detail 
+       add constraint FKdq2yagbksdomo6t1o1b8g3poe 
+       foreign key (prescription_id) 
+       references prescription (id)
+2026-04-24T08:48:01.935+07:00  INFO 15140 --- [Bai03_Ss14] [    Test worker] c.e.b.Bai03Ss13ApplicationTests          : Started Bai03Ss13ApplicationTests in 4.096 seconds (process running for 5.206)
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

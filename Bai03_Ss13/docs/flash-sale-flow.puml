@@ -1,0 +1,26 @@
+@startuml
+start
+:Client gửi request Mua ngay;
+:Begin Transaction;
+:Lock product (PESSIMISTIC_WRITE);
+if (Product tồn tại && flash sale active?) then (Yes)
+  if (stock >= quantity?) then (Yes)
+    :stock = stock - quantity;
+    :Insert flash_sale_order;
+    :Commit;
+    :Trả về "Đặt hàng thành công";
+  else (No)
+    :Rollback;
+    :Trả về "Hết hàng";
+  endif
+else (No)
+  :Rollback;
+  :Trả về "Flash Sale đã kết thúc";
+endif
+if (Lock timeout / contention?) then (Yes)
+  :Rollback;
+  :Trả về "Hệ thống đang bận, vui lòng thử lại sau";
+endif
+stop
+@enduml
+
